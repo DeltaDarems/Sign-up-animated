@@ -1,0 +1,132 @@
+body{
+    background-color: palegoldenrod;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    color: black;
+    overflow: hidden
+}
+
+fieldset, hr{
+    border-color: black;
+    background-color: palegoldenrod;
+    transition: all 2s ease;
+    border-radius: 10px;
+}
+
+fieldset::after{
+    transition: all 2s ease;
+}
+
+
+hr{
+    margin-bottom: 5%;
+}
+
+
+form{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center; 
+}
+
+.namefield, .facebookfield{
+    position: relative; 
+}
+
+input{
+    background-color: palegoldenrod;
+    border: 0.5px solid black ;
+    border-radius: 50px;
+    height: 30px;
+    width: 300px;
+    margin: 10px;
+    transition: all 2s ease;
+}
+
+#inputname{
+    margin-bottom: 5%;
+}
+
+#inputfacebook{
+    margin-bottom: 15%;
+}
+
+
+label{
+    position: absolute;
+    left: 25%;
+    bottom: 35px;
+    pointer-events: none;
+    transform: translateY(0);
+    transition: all 1s ease;
+}
+
+#facebook-label{
+    top: 18px;
+}
+
+input:focus{
+    box-shadow: 0px 0px 10px 0px #2F4F4F;
+    outline: none;
+    transform: scale(1.1);
+    border: 1.5px solid black;
+}
+
+input:focus ~ #facebook-label{
+    transform: translateX(-170%);
+}
+
+input:focus ~ #name-label{
+    transform: translateX(-210%);
+}
+
+@property --angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+fieldset::after{
+    content: '';
+    position: absolute;
+    height: 39%;
+    width: 26%;
+    border-radius: 10px;
+    top: 50%;
+    left: 50%;
+    translate: -50% -48%;
+    z-index: -1;
+    background-image: conic-gradient(#BC8F8F, #BDB76B, #F08080, #CD5C5C, #BC8F8F);
+    
+    transition: all 1s ease;
+}
+
+
+fieldset:hover::after{
+    background-image: conic-gradient(from var(--angle), #BC8F8F, #BDB76B, #F08080, #CD5C5C, #BC8F8F);
+    transform: scale(1.1);
+    animation: 3s spin linear infinite;
+}
+
+
+@keyframes spin{
+    from{  
+        --angle: 0deg;
+    }
+    to{
+        --angle: 360deg;
+    }
+}
+
+
+
+
+
+
+
+
+/* MAKE A BOX SHADOW ON THE FIELD SET PLEASE TO MAKE IT LOOK COOLER */
+/* make small letters underneath the h1 displaying a quote or instructions */
